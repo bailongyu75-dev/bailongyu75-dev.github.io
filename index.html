@@ -167,6 +167,12 @@
   .tb-btn.off{opacity:.42}
   .tb-btn .ico{font-size:15px;line-height:1}
   .tb-btn .ico-img{width:18px;height:18px;border-radius:6px;display:block;flex:none}
+
+  .friend-link{display:inline-flex;align-items:center;gap:6px;margin:0 0 12px;padding:6px 14px;border-radius:999px;
+    font-size:13px;letter-spacing:.02em;color:#a8d5ff;text-decoration:none;
+    background:rgba(120,180,255,.10);border:1px solid rgba(120,180,255,.25);
+    -webkit-tap-highlight-color:transparent;transition:background .2s,color .2s}
+  .friend-link:hover{background:rgba(120,180,255,.2);color:#e0f0ff}
 </style>
 </head>
 <body>
@@ -187,6 +193,7 @@
     <div class="avatar"><img src="me.jpg" alt="头像" width="104" height="104" loading="eager"></div>
     <div class="newyear" id="newyear">祝你们 2027 新年快乐</div>
     <h1>我是毛毛他爹</h1>
+    <a class="friend-link" href="https://maomaowang.top" target="_blank" rel="noopener noreferrer">🌐 @ maomaowang.top</a>
     <p class="sub">点下面的按钮，去看看我儿子的 GitHub。</p>
 
     <div class="countdown"><span id="cdLabel">距离 2027</span><b id="cd">--</b></div>
@@ -205,7 +212,6 @@
       打开我的 GitHub Pages
     </a>
 
-    <a class="btn btn-ghost" href="https://maomaowang.top" target="_blank" rel="noopener noreferrer">🌐 朋友的网站 · maomaowang.top</a>
 
     <button class="fw-btn" id="fw" type="button">🎆 放个烟花</button>
 
