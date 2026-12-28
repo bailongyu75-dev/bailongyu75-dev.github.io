@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>我是毛毛他爹</title>
+<link rel="icon" type="image/png" href="neko-icon.png">
+<link rel="apple-touch-icon" href="neko-icon.png">
 <style>
   *{margin:0;padding:0;box-sizing:border-box}
   html,body{height:100%}
@@ -159,6 +161,7 @@
   .tb-btn:active{transform:scale(.94)}
   .tb-btn.off{opacity:.42}
   .tb-btn .ico{font-size:15px;line-height:1}
+  .tb-btn .ico-img{width:18px;height:18px;border-radius:6px;display:block;flex:none}
 </style>
 </head>
 <body>
@@ -169,7 +172,7 @@
   <!-- 我的工具栏（浮喵取自手机里 ANeko 浮喵的像素猫素材） -->
   <div id="toolbar" aria-label="我的工具栏">
     <span class="tb-title">我的工具栏</span>
-    <a class="tb-btn" id="tbNeko" href="nekofloat.apk" download="浮喵-1.5.0.apk"><span class="ico">🐱</span>浮喵 APK</a>
+    <a class="tb-btn" id="tbNeko" href="nekofloat.apk" download="浮喵-1.5.0.apk"><img class="ico-img" src="neko-icon.png" alt="">浮喵 APK</a>
     <button class="tb-btn" id="tbSnow" type="button"><span class="ico">❄️</span>雪</button>
     <button class="tb-btn" id="tbFw" type="button"><span class="ico">🎆</span>烟花</button>
     <button class="tb-btn" id="tbTop" type="button"><span class="ico">⬆️</span>顶部</button>
