@@ -105,10 +105,9 @@
 </head>
 <body>
   <div id="splash">
-    <img id="splashImg" src="cover.png" alt="2027 新春">
+    <img src="cover.png" alt="2027 新春">
     <button id="skipBtn" type="button">跳过</button>
   </div>
-  <audio id="laughAudio" src="laugh.mp3" preload="auto"></audio>
 
   <main class="card">
     <div class="avatar"><img src="me.jpg" alt="头像" width="104" height="104" loading="eager"></div>
@@ -136,25 +135,9 @@
 <script>
 (function(){
   var splash = document.getElementById('splash');
-  var splashImg = document.getElementById('splashImg');
-  var laughAudio = document.getElementById('laughAudio');
   var skip = document.getElementById('skipBtn');
   var ny = document.getElementById('newyear');
   var done = false;
-
-  // 2 选 1：每次刷新随机选「新春封面」或「奶龙大笑」，可用 ?which=laugh|newyear 指定
-  var m = location.search.match(/which=(laugh|newyear)/);
-  var mode = m ? m[1] : (Math.random() < 0.5 ? 'newyear' : 'laugh');
-  if (mode === 'laugh') {
-    splashImg.src = 'laugh.jpg';
-    splashImg.alt = '奶龙大笑';
-    document.title = '奶龙大笑 · 我是毛毛他爹';
-    function tryPlay(){ try { var pr = laughAudio.play(); if (pr && pr.catch) pr.catch(function(){}); } catch(e){} }
-    tryPlay();
-    // 自动播放被浏览器拦时，首次点屏幕即可开口
-    var once = function(){ tryPlay(); document.removeEventListener('pointerdown', once); };
-    document.addEventListener('pointerdown', once);
-  }
   var left = 3;
   skip.textContent = '跳过 ' + left;
   var tick = setInterval(function(){
@@ -168,7 +151,6 @@
     if (done) return;
     done = true;
     clearInterval(tick);
-    try { laughAudio.pause(); } catch(e){}
     ny.classList.add('show');
     splash.classList.add('hide');
     setTimeout(function(){
