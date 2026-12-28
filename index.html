@@ -89,6 +89,7 @@
   /* ===== 2027 新年版面 ===== */
   #splash{position:fixed;inset:0;z-index:9999;background:#000;overflow:hidden;
     transition:opacity .6s ease, transform .7s ease}
+  #splash picture{width:100%;height:100%;display:block}
   #splash img{width:100%;height:100%;object-fit:cover;display:block}
   #splash.hide{opacity:0;transform:scale(1.05);pointer-events:none}
   #skipBtn{position:fixed;top:calc(14px + env(safe-area-inset-top));right:14px;z-index:10000;
@@ -150,9 +151,13 @@
   }
 
   /* ===================== 我的工具栏 + 浮喵 ===================== */
-  #toolbar{position:fixed;right:12px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:60;
-    display:flex;flex-direction:column;align-items:flex-end;gap:8px}
-  .tb-title{font-size:10px;letter-spacing:.12em;color:rgba(255,255,255,.4);margin-right:6px}
+  .page{display:flex;flex-direction:column;align-items:center;gap:16px;width:100%;max-width:440px;margin:auto}
+  #toolbar{width:100%;box-sizing:border-box;padding:16px 16px 18px;border-radius:22px;
+    display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;
+    background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.12);
+    backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+    box-shadow:0 18px 50px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.08)}
+  .tb-title{width:100%;text-align:center;font-size:11px;letter-spacing:.16em;color:rgba(255,255,255,.45);margin-bottom:2px}
   .tb-btn{display:flex;align-items:center;gap:6px;height:40px;padding:0 13px;border-radius:999px;
     border:1px solid rgba(255,255,255,.16);background:rgba(20,22,34,.72);color:rgba(255,255,255,.82);
     font-family:inherit;font-size:12px;cursor:pointer;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
@@ -169,20 +174,15 @@
   <canvas id="snow" aria-hidden="true"></canvas>
   <canvas id="fw-canvas" aria-hidden="true"></canvas>
 
-  <!-- 我的工具栏（浮喵取自手机里 ANeko 浮喵的像素猫素材） -->
-  <div id="toolbar" aria-label="我的工具栏">
-    <span class="tb-title">我的工具栏</span>
-    <a class="tb-btn" id="tbNeko" href="nekofloat.apk" download="浮喵-1.5.0.apk"><img class="ico-img" src="neko-icon.png" alt="">浮喵 APK</a>
-    <button class="tb-btn" id="tbSnow" type="button"><span class="ico">❄️</span>雪</button>
-    <button class="tb-btn" id="tbFw" type="button"><span class="ico">🎆</span>烟花</button>
-    <button class="tb-btn" id="tbTop" type="button"><span class="ico">⬆️</span>顶部</button>
-  </div>
-
   <div id="splash">
-    <img src="cover.png" alt="2027 新春">
+    <picture>
+      <source type="image/webp" srcset="cover.webp">
+      <img src="cover.jpg" alt="2027 新春">
+    </picture>
     <button id="skipBtn" type="button">跳过</button>
   </div>
 
+  <div class="page">
   <main class="card">
     <div class="avatar"><img src="me.jpg" alt="头像" width="104" height="104" loading="eager"></div>
     <div class="newyear" id="newyear">祝你们 2027 新年快乐</div>
@@ -209,6 +209,15 @@
 
     <p class="foot"><a href="https://github.com/bailongyu75-dev" target="_blank" rel="noopener noreferrer">@bailongyu75-dev</a> · GitHub Pages</p>
   </main>
+
+  <div id="toolbar" aria-label="我的工具栏">
+    <span class="tb-title">我的工具栏</span>
+    <a class="tb-btn" id="tbNeko" href="nekofloat.apk" download="浮喵-1.5.0.apk"><img class="ico-img" src="neko-icon.png" alt="">浮喵 APK</a>
+    <button class="tb-btn" id="tbSnow" type="button"><span class="ico">❄️</span>雪</button>
+    <button class="tb-btn" id="tbFw" type="button"><span class="ico">🎆</span>烟花</button>
+    <button class="tb-btn" id="tbTop" type="button"><span class="ico">⬆️</span>顶部</button>
+  </div>
+  </div>
 
 <script>
 (function(){
