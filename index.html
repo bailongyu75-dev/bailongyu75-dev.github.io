@@ -101,9 +101,58 @@
     text-shadow:0 0 18px rgba(255,60,60,.65),0 2px 0 rgba(0,0,0,.35);
     transition:opacity .5s ease, transform .65s cubic-bezier(.17,.89,.31,1.35), height .4s ease, margin .4s ease}
   .newyear.show{opacity:1;transform:scale(1);height:auto;margin-bottom:14px}
+
+  /* ===================== 视觉升级（2026-12-29） ===================== */
+  #snow{position:fixed;inset:0;z-index:0;pointer-events:none}
+  .aurora{position:fixed;inset:0;z-index:0;pointer-events:none;filter:blur(70px);opacity:.55;overflow:hidden}
+  .aurora i{position:absolute;display:block;border-radius:50%}
+  .aurora i:nth-child(1){width:60vmax;height:60vmax;left:-22vmax;top:-18vmax;background:radial-gradient(circle at 30% 30%,#7b5cff,transparent 62%);animation:aur1 16s ease-in-out infinite alternate}
+  .aurora i:nth-child(2){width:52vmax;height:52vmax;right:-20vmax;top:8vmax;background:radial-gradient(circle at 60% 40%,#00c8ff,transparent 60%);animation:aur2 20s ease-in-out infinite alternate}
+  .aurora i:nth-child(3){width:48vmax;height:48vmax;left:8vmax;bottom:-24vmax;background:radial-gradient(circle at 50% 50%,#ff50b4,transparent 60%);animation:aur3 24s ease-in-out infinite alternate}
+  @keyframes aur1{to{transform:translate(14vmax,10vmax) scale(1.12)}}
+  @keyframes aur2{to{transform:translate(-12vmax,16vmax) scale(1.18)}}
+  @keyframes aur3{to{transform:translate(10vmax,-10vmax) scale(1.1)}}
+  #fw-canvas{position:fixed;inset:0;z-index:2;pointer-events:none}
+  .card{position:relative;z-index:1}
+  .card::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;
+    background:linear-gradient(120deg,#7b5cff,#00c8ff,#ff50b4,#7b5cff);background-size:300% 300%;
+    animation:borderShift 8s linear infinite;opacity:.6;pointer-events:none;
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+    -webkit-mask-composite:xor;
+    mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+    mask-composite:exclude}
+  @keyframes borderShift{to{background-position:300% 0}}
+  h1{background-size:220% 100%;animation:titleShine 6s ease-in-out infinite}
+  @keyframes titleShine{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+  .avatar{position:relative}
+  .avatar::before{content:"";position:absolute;inset:-6px;border-radius:50%;z-index:-1;
+    background:conic-gradient(#7b5cff,#00c8ff,#ff50b4,#7b5cff);filter:blur(3px);opacity:.8;
+    animation:ringSpin 7s linear infinite}
+  @keyframes ringSpin{to{transform:rotate(1turn)}}
+  .btn{position:relative;overflow:hidden}
+  .btn::after{content:"";position:absolute;top:-20%;left:-70%;width:45%;height:140%;
+    background:linear-gradient(100deg,transparent,rgba(255,255,255,.28),transparent);
+    transform:skewX(-18deg);animation:btnSweep 5s ease-in-out infinite}
+  @keyframes btnSweep{0%,60%{left:-70%}85%,100%{left:130%}}
+  .countdown{display:inline-flex;align-items:center;gap:9px;margin:0 auto 20px;padding:8px 16px;
+    border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);
+    font-size:13px;color:rgba(255,255,255,.68);letter-spacing:.04em}
+  .countdown b{color:#ffd166;font-size:14px;font-variant-numeric:tabular-nums}
+  .fw-btn{margin:16px auto 0;display:block;padding:10px 22px;border-radius:999px;
+    border:1px dashed rgba(255,255,255,.28);background:transparent;color:rgba(255,255,255,.72);
+    font-size:14px;cursor:pointer;font-family:inherit;-webkit-tap-highlight-color:transparent;transition:transform .15s ease,border-color .2s}
+  .fw-btn:active{transform:scale(.96)}
+  .fw-btn:hover{border-color:rgba(255,255,255,.6);color:#fff}
+  @media (prefers-reduced-motion: reduce){
+    .aurora i,.card::before,h1,.avatar::before,.btn::after{animation:none}
+  }
 </style>
 </head>
 <body>
+  <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <canvas id="fw-canvas" aria-hidden="true"></canvas>
+
   <div id="splash">
     <img src="cover.png" alt="2027 新春">
     <button id="skipBtn" type="button">跳过</button>
@@ -114,6 +163,8 @@
     <div class="newyear" id="newyear">祝你们 2027 新年快乐</div>
     <h1>我是毛毛他爹</h1>
     <p class="sub">点下面的按钮，去看看我儿子的 GitHub。</p>
+
+    <div class="countdown"><span>距离 2027</span><b id="cd">--</b></div>
 
     <a class="btn" href="https://github.com/maomao1OvO1" target="_blank" rel="noopener noreferrer">
       <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
@@ -128,6 +179,8 @@
       </svg>
       打开我的 GitHub Pages
     </a>
+
+    <button class="fw-btn" id="fw" type="button">🎆 放个烟花</button>
 
     <p class="foot"><a href="https://github.com/bailongyu75-dev" target="_blank" rel="noopener noreferrer">@bailongyu75-dev</a> · GitHub Pages</p>
   </main>
@@ -160,6 +213,119 @@
   skip.addEventListener('click', enter);
   if (location.search.indexOf('nosplash') !== -1) { enter(); return; }
   setTimeout(enter, 3000);
+})();
+</script>
+
+<script>
+/* 飘雪 */
+(function(){
+  var c = document.getElementById('snow');
+  if (!c) return;
+  var ctx = c.getContext('2d');
+  var W, H, flakes = [], dpr = Math.min(window.devicePixelRatio || 1, 2);
+  function resize(){
+    W = window.innerWidth; H = window.innerHeight;
+    c.width = W * dpr; c.height = H * dpr;
+    c.style.width = W + 'px'; c.style.height = H + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var n = Math.min(90, Math.round(W * H / 26000));
+    flakes = [];
+    for (var i = 0; i < n; i++) flakes.push({
+      x: Math.random() * W, y: Math.random() * H,
+      r: .8 + Math.random() * 2.2, s: .25 + Math.random() * .7,
+      d: Math.random() * 6.283, o: .22 + Math.random() * .5
+    });
+  }
+  window.addEventListener('resize', resize, {passive: true});
+  resize();
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function loop(t){
+    ctx.clearRect(0, 0, W, H);
+    for (var i = 0; i < flakes.length; i++){
+      var f = flakes[i];
+      f.y += f.s;
+      f.x += Math.sin(t / 1600 + f.d) * .35;
+      if (f.y > H + 4){ f.y = -4; f.x = Math.random() * W; }
+      ctx.beginPath();
+      ctx.arc(f.x, f.y, f.r, 0, 6.2832);
+      ctx.fillStyle = 'rgba(255,255,255,' + f.o + ')';
+      ctx.fill();
+    }
+    if (!reduce) requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+})();
+
+/* 2027 倒计时 */
+(function(){
+  var el = document.getElementById('cd');
+  if (!el) return;
+  var target = new Date(2027, 0, 1, 0, 0, 0).getTime();
+  function pad(n){ return n < 10 ? '0' + n : '' + n; }
+  function tick(){
+    var d = target - Date.now();
+    if (d <= 0){ el.textContent = '新年快乐'; return; }
+    var s = Math.floor(d / 1000);
+    var dd = Math.floor(s / 86400), hh = Math.floor(s % 86400 / 3600),
+        mm = Math.floor(s % 3600 / 60), ss = s % 60;
+    el.textContent = (dd > 0 ? dd + ' 天 ' : '') + pad(hh) + ':' + pad(mm) + ':' + pad(ss);
+  }
+  tick(); setInterval(tick, 1000);
+})();
+
+/* 烟花 */
+(function(){
+  var btn = document.getElementById('fw');
+  var c = document.getElementById('fw-canvas');
+  if (!btn || !c) return;
+  var ctx = c.getContext('2d');
+  var W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+  var parts = [], running = false;
+  function resize(){
+    W = window.innerWidth; H = window.innerHeight;
+    c.width = W * dpr; c.height = H * dpr;
+    c.style.width = W + 'px'; c.style.height = H + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  window.addEventListener('resize', resize, {passive: true});
+  resize();
+  var colors = ['#ff5d6c', '#ffd166', '#7b5cff', '#00c8ff', '#ff8ad8', '#9cff8a'];
+  function burst(x, y){
+    var n = 70 + Math.random() * 40, hue = colors[Math.floor(Math.random() * colors.length)];
+    for (var i = 0; i < n; i++){
+      var a = Math.random() * 6.2832, sp = 1.2 + Math.random() * 4.2;
+      parts.push({
+        x: x, y: y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp,
+        life: 1, decay: .008 + Math.random() * .012,
+        color: Math.random() < .75 ? hue : colors[Math.floor(Math.random() * colors.length)],
+        size: 1 + Math.random() * 1.8
+      });
+    }
+  }
+  function loop(){
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.fillStyle = 'rgba(10,10,18,.18)';
+    ctx.fillRect(0, 0, W, H);
+    ctx.globalCompositeOperation = 'lighter';
+    for (var i = parts.length - 1; i >= 0; i--){
+      var p = parts[i];
+      p.x += p.vx; p.y += p.vy; p.vy += .045; p.vx *= .988; p.vy *= .988;
+      p.life -= p.decay;
+      if (p.life <= 0){ parts.splice(i, 1); continue; }
+      ctx.globalAlpha = Math.max(p.life, 0);
+      ctx.fillStyle = p.color;
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, 6.2832); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    if (parts.length){ requestAnimationFrame(loop); }
+    else { running = false; ctx.clearRect(0, 0, W, H); }
+  }
+  btn.addEventListener('click', function(){
+    var x = W * (.25 + Math.random() * .5), y = H * (.2 + Math.random() * .35);
+    burst(x, y);
+    if (Math.random() < .7) setTimeout(function(){ burst(W * (.2 + Math.random() * .6), H * (.15 + Math.random() * .3)); }, 260);
+    if (!running){ running = true; requestAnimationFrame(loop); }
+  });
 })();
 </script>
 </body>
