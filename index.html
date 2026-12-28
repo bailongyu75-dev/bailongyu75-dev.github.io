@@ -164,7 +164,7 @@
     <h1>我是毛毛他爹</h1>
     <p class="sub">点下面的按钮，去看看我儿子的 GitHub。</p>
 
-    <div class="countdown"><span>距离 2027</span><b id="cd">--</b></div>
+    <div class="countdown"><span id="cdLabel">距离 2027</span><b id="cd">--</b></div>
 
     <a class="btn" href="https://github.com/maomao1OvO1" target="_blank" rel="noopener noreferrer">
       <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
@@ -256,16 +256,31 @@
   requestAnimationFrame(loop);
 })();
 
-/* 2027 倒计时 */
+/* 跨年倒计时：永远指向下一个元旦，过零点自动换成下一年（2027 → 2028 → …） */
 (function(){
   var el = document.getElementById('cd');
+  var lb = document.getElementById('cdLabel');
   if (!el) return;
-  var target = new Date(2027, 0, 1, 0, 0, 0).getTime();
+  var lastYear = new Date().getFullYear();
+  var cheerUntil = 0, cheerText = '';
+  function nextNewYear(now){
+    var y = now.getFullYear() + 1; // 下一个元旦
+    return new Date(y, 0, 1, 0, 0, 0);
+  }
   function pad(n){ return n < 10 ? '0' + n : '' + n; }
   function tick(){
-    var d = target - Date.now();
-    if (d <= 0){ el.textContent = '新年快乐'; return; }
-    var s = Math.floor(d / 1000);
+    var now = new Date();
+    // 跨年了：弹 4 秒祝福，然后自动切成下一年倒计时
+    if (now.getFullYear() !== lastYear){
+      lastYear = now.getFullYear();
+      cheerUntil = Date.now() + 4000;
+      cheerText = '🎉 ' + lastYear + ' 新年快乐';
+    }
+    var target = nextNewYear(now);
+    var d = target.getTime() - now.getTime();
+    if (lb) lb.textContent = '距离 ' + target.getFullYear();
+    if (Date.now() < cheerUntil){ el.textContent = cheerText; return; }
+    var s = Math.max(0, Math.floor(d / 1000));
     var dd = Math.floor(s / 86400), hh = Math.floor(s % 86400 / 3600),
         mm = Math.floor(s % 3600 / 60), ss = s % 60;
     el.textContent = (dd > 0 ? dd + ' 天 ' : '') + pad(hh) + ':' + pad(mm) + ':' + pad(ss);
