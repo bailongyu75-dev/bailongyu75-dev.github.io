@@ -146,12 +146,34 @@
   @media (prefers-reduced-motion: reduce){
     .aurora i,.card::before,h1,.avatar::before,.btn::after{animation:none}
   }
+
+  /* ===================== 我的工具栏 + 浮喵 ===================== */
+  #toolbar{position:fixed;right:12px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:60;
+    display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+  .tb-title{font-size:10px;letter-spacing:.12em;color:rgba(255,255,255,.4);margin-right:6px}
+  .tb-btn{display:flex;align-items:center;gap:6px;height:40px;padding:0 13px;border-radius:999px;
+    border:1px solid rgba(255,255,255,.16);background:rgba(20,22,34,.72);color:rgba(255,255,255,.82);
+    font-family:inherit;font-size:12px;cursor:pointer;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    box-shadow:0 8px 22px rgba(0,0,0,.35);-webkit-tap-highlight-color:transparent;
+    transition:transform .15s ease,background .2s,opacity .2s}
+  .tb-btn:active{transform:scale(.94)}
+  .tb-btn.off{opacity:.42}
+  .tb-btn .ico{font-size:15px;line-height:1}
 </style>
 </head>
 <body>
   <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
   <canvas id="snow" aria-hidden="true"></canvas>
   <canvas id="fw-canvas" aria-hidden="true"></canvas>
+
+  <!-- 我的工具栏（浮喵取自手机里 ANeko 浮喵的像素猫素材） -->
+  <div id="toolbar" aria-label="我的工具栏">
+    <span class="tb-title">我的工具栏</span>
+    <a class="tb-btn" id="tbNeko" href="nekofloat.apk" download="浮喵-1.5.0.apk"><span class="ico">🐱</span>浮喵 APK</a>
+    <button class="tb-btn" id="tbSnow" type="button"><span class="ico">❄️</span>雪</button>
+    <button class="tb-btn" id="tbFw" type="button"><span class="ico">🎆</span>烟花</button>
+    <button class="tb-btn" id="tbTop" type="button"><span class="ico">⬆️</span>顶部</button>
+  </div>
 
   <div id="splash">
     <img src="cover.png" alt="2027 新春">
@@ -239,7 +261,15 @@
   window.addEventListener('resize', resize, {passive: true});
   resize();
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var paused = false, raf = 0;
+  window.__setSnow = function(on){
+    paused = !on;
+    c.style.display = on ? '' : 'none';
+    if (!paused && !reduce && !raf) raf = requestAnimationFrame(loop);
+  };
   function loop(t){
+    raf = 0;
+    if (paused) return;
     ctx.clearRect(0, 0, W, H);
     for (var i = 0; i < flakes.length; i++){
       var f = flakes[i];
@@ -251,9 +281,9 @@
       ctx.fillStyle = 'rgba(255,255,255,' + f.o + ')';
       ctx.fill();
     }
-    if (!reduce) requestAnimationFrame(loop);
+    if (!reduce && !paused) raf = requestAnimationFrame(loop);
   }
-  requestAnimationFrame(loop);
+  raf = requestAnimationFrame(loop);
 })();
 
 /* 跨年倒计时：永远指向下一个元旦，过零点自动换成下一年（2027 → 2028 → …） */
@@ -342,6 +372,27 @@
     if (!running){ running = true; requestAnimationFrame(loop); }
   });
 })();
+</script>
+
+<script>
+/* 我的工具栏 */
+(function(){
+  var snowBtn = document.getElementById('tbSnow');
+  var fwBtn = document.getElementById('tbFw');
+  var topBtn = document.getElementById('tbTop');
+  var snowOn = true;
+  if (snowBtn) snowBtn.addEventListener('click', function(){
+    snowOn = !snowOn; snowBtn.classList.toggle('off', !snowOn);
+    if (window.__setSnow) window.__setSnow(snowOn);
+  });
+  if (fwBtn) fwBtn.addEventListener('click', function(){
+    var b = document.getElementById('fw'); if (b) b.click();
+  });
+  if (topBtn) topBtn.addEventListener('click', function(){
+    try { window.scrollTo({top: 0, behavior: 'smooth'}); } catch(e){ window.scrollTo(0, 0); }
+  });
+})();
+
 </script>
 </body>
 </html>
