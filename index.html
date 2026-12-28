@@ -25,12 +25,12 @@
   }
   .card{
     position:relative;
-    width:100%;max-width:440px;
-    padding:48px 32px 40px;
+    width:100%;max-width:620px;
+    padding:18px 24px 14px;
     text-align:center;
     background:rgba(255,255,255,.055);
     border:1px solid rgba(255,255,255,.12);
-    border-radius:28px;
+    border-radius:24px;
     backdrop-filter:blur(20px);
     -webkit-backdrop-filter:blur(20px);
     box-shadow:0 24px 70px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.09);
@@ -38,7 +38,7 @@
   }
   @keyframes rise{from{opacity:0;transform:translateY(26px) scale(.97)}to{opacity:1;transform:none}}
   .avatar{
-    width:104px;height:104px;margin:0 auto 26px;border-radius:50%;
+    width:64px;height:64px;margin:0 auto 6px;border-radius:50%;
     padding:3px;
     background:linear-gradient(135deg,#7b5cff,#00c8ff);
     box-shadow:0 0 0 1px rgba(255,255,255,.14),0 12px 40px rgba(110,90,255,.45);
@@ -51,41 +51,41 @@
   }
   @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
   h1{
-    font-size:30px;font-weight:800;letter-spacing:-.5px;line-height:1.28;
+    font-size:22px;font-weight:800;letter-spacing:-.5px;line-height:1.28;
     background:linear-gradient(135deg,#fff 20%,#b9a6ff 60%,#6fe3ff 100%);
     -webkit-background-clip:text;background-clip:text;
     -webkit-text-fill-color:transparent;
-    margin-bottom:12px;
+    margin-bottom:4px;
   }
-  .sub{font-size:14px;color:rgba(255,255,255,.5);line-height:1.7;margin-bottom:34px}
+  .sub{font-size:12.5px;color:rgba(255,255,255,.5);line-height:1.5;margin-bottom:10px}
   .btn{
-    display:flex;align-items:center;justify-content:center;gap:11px;
-    width:100%;padding:17px 24px;
-    font-size:16px;font-weight:650;color:#fff;text-decoration:none;
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    width:100%;padding:9px 16px;
+    font-size:14px;font-weight:650;color:#fff;text-decoration:none;
     background:linear-gradient(135deg,#7b5cff,#4a7dff 55%,#00c8ff);
-    border-radius:16px;
+    border-radius:12px;
     box-shadow:0 10px 30px rgba(90,110,255,.42);
     transition:transform .18s ease, box-shadow .18s ease, filter .18s ease;
     -webkit-tap-highlight-color:transparent;
   }
   .btn:hover{transform:translateY(-2px);box-shadow:0 16px 40px rgba(90,110,255,.6);filter:brightness(1.08)}
   .btn:active{transform:translateY(0) scale(.985)}
-  .btn svg{width:20px;height:20px;flex:none}
+  .btn svg{width:17px;height:17px;flex:none}
   .btn-ghost{
-    margin-top:12px;
+    margin-top:6px;
     background:rgba(255,255,255,.07);
     border:1px solid rgba(255,255,255,.16);
     box-shadow:none;
     font-weight:600;
   }
   .btn-ghost:hover{background:rgba(255,255,255,.13);box-shadow:0 8px 24px rgba(0,0,0,.3);filter:none}
-  .foot{margin-top:26px;font-size:12px;color:rgba(255,255,255,.28);letter-spacing:.4px}
+  .foot{margin-top:8px;font-size:11px;color:rgba(255,255,255,.28);letter-spacing:.4px}
   .foot a{color:rgba(255,255,255,.42);text-decoration:none;border-bottom:1px solid rgba(255,255,255,.18)}
   .foot a:hover{color:rgba(255,255,255,.7)}
   @media(max-width:420px){
-    .card{padding:40px 22px 34px;border-radius:24px}
-    h1{font-size:25px}
-    .avatar{width:88px;height:88px}
+    .card{padding:14px 16px 12px;border-radius:20px}
+    h1{font-size:19px}
+    .avatar{width:54px;height:54px}
   }
 
   /* ===== 2027 新年版面 ===== */
@@ -101,11 +101,11 @@
     -webkit-tap-highlight-color:transparent}
   #skipBtn:active{transform:scale(.96)}
   .newyear{opacity:0;transform:scale(.45);height:0;overflow:hidden;margin:0;
-    font-size:clamp(24px,8.4vw,36px);font-weight:900;line-height:1.3;
-    color:#ff2b2b;letter-spacing:.08em;
+    font-size:clamp(18px,5vw,26px);font-weight:900;line-height:1.3;
+    color:#ff2b2b;letter-spacing:.05em;
     text-shadow:0 0 18px rgba(255,60,60,.65),0 2px 0 rgba(0,0,0,.35);
     transition:opacity .5s ease, transform .65s cubic-bezier(.17,.89,.31,1.35), height .4s ease, margin .4s ease}
-  .newyear.show{opacity:1;transform:scale(1);height:auto;margin-bottom:14px}
+  .newyear.show{opacity:1;transform:scale(1);height:auto;margin-bottom:6px}
 
   /* ===================== 视觉升级（2026-12-29） ===================== */
   #snow{position:fixed;inset:0;z-index:0;pointer-events:none}
@@ -139,13 +139,13 @@
     background:linear-gradient(100deg,transparent,rgba(255,255,255,.28),transparent);
     transform:skewX(-18deg);animation:btnSweep 5s ease-in-out infinite}
   @keyframes btnSweep{0%,60%{left:-70%}85%,100%{left:130%}}
-  .countdown{display:inline-flex;align-items:center;gap:9px;margin:0 auto 20px;padding:8px 16px;
+  .countdown{display:inline-flex;align-items:center;gap:9px;margin:0 auto 8px;padding:5px 13px;
     border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);
-    font-size:13px;color:rgba(255,255,255,.68);letter-spacing:.04em}
-  .countdown b{color:#ffd166;font-size:14px;font-variant-numeric:tabular-nums}
-  .fw-btn{margin:16px auto 0;display:block;padding:10px 22px;border-radius:999px;
+    font-size:12px;color:rgba(255,255,255,.68);letter-spacing:.04em}
+  .countdown b{color:#ffd166;font-size:13px;font-variant-numeric:tabular-nums}
+  .fw-btn{margin:6px auto 0;display:block;padding:6px 16px;border-radius:999px;
     border:1px dashed rgba(255,255,255,.28);background:transparent;color:rgba(255,255,255,.72);
-    font-size:14px;cursor:pointer;font-family:inherit;-webkit-tap-highlight-color:transparent;transition:transform .15s ease,border-color .2s}
+    font-size:12.5px;cursor:pointer;font-family:inherit;-webkit-tap-highlight-color:transparent;transition:transform .15s ease,border-color .2s}
   .fw-btn:active{transform:scale(.96)}
   .fw-btn:hover{border-color:rgba(255,255,255,.6);color:#fff}
   @media (prefers-reduced-motion: reduce){
@@ -153,14 +153,14 @@
   }
 
   /* ===================== 我的工具栏 + 浮喵 ===================== */
-  .page{display:flex;flex-direction:column;align-items:flex-start;gap:16px;width:100%;max-width:440px;margin:0}
-  #toolbar{width:100%;box-sizing:border-box;padding:16px 16px 18px;border-radius:22px;
-    display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;
+  .page{display:flex;flex-direction:column;align-items:flex-start;gap:12px;width:100%;max-width:620px;margin:0}
+  #toolbar{width:100%;box-sizing:border-box;padding:10px 12px 11px;border-radius:18px;
+    display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;
     background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.12);
     backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
     box-shadow:0 18px 50px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.08)}
   .tb-title{width:100%;text-align:center;font-size:11px;letter-spacing:.16em;color:rgba(255,255,255,.45);margin-bottom:2px}
-  .tb-btn{display:flex;align-items:center;gap:6px;height:40px;padding:0 13px;border-radius:999px;
+  .tb-btn{display:flex;align-items:center;gap:6px;height:34px;padding:0 11px;border-radius:999px;
     border:1px solid rgba(255,255,255,.16);background:rgba(20,22,34,.72);color:rgba(255,255,255,.82);
     font-family:inherit;font-size:12px;cursor:pointer;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
     box-shadow:0 8px 22px rgba(0,0,0,.35);-webkit-tap-highlight-color:transparent;
@@ -170,8 +170,8 @@
   .tb-btn .ico{font-size:15px;line-height:1}
   .tb-btn .ico-img{width:18px;height:18px;border-radius:6px;display:block;flex:none}
 
-  .friend-link{display:inline-flex;align-items:center;gap:6px;margin:0 0 12px;padding:6px 14px;border-radius:999px;
-    font-size:13px;letter-spacing:.02em;color:#a8d5ff;text-decoration:none;
+  .friend-link{display:inline-flex;align-items:center;gap:6px;margin:0 0 6px;padding:3px 11px;border-radius:999px;
+    font-size:12px;letter-spacing:.02em;color:#a8d5ff;text-decoration:none;
     background:rgba(120,180,255,.10);border:1px solid rgba(120,180,255,.25);
     -webkit-tap-highlight-color:transparent;transition:background .2s,color .2s}
   .friend-link:hover{background:rgba(120,180,255,.2);color:#e0f0ff}
