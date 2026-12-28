@@ -83,11 +83,35 @@
     h1{font-size:25px}
     .avatar{width:88px;height:88px}
   }
+
+  /* ===== 2027 新年版面 ===== */
+  #splash{position:fixed;inset:0;z-index:9999;background:#000;overflow:hidden;
+    transition:opacity .6s ease, transform .7s ease}
+  #splash img{width:100%;height:100%;object-fit:cover;display:block}
+  #splash.hide{opacity:0;transform:scale(1.05);pointer-events:none}
+  #skipBtn{position:fixed;top:calc(14px + env(safe-area-inset-top));right:14px;z-index:10000;
+    padding:9px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.5);
+    background:rgba(0,0,0,.45);color:#fff;font-size:13px;letter-spacing:.08em;
+    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);cursor:pointer;font-family:inherit;
+    -webkit-tap-highlight-color:transparent}
+  #skipBtn:active{transform:scale(.96)}
+  .newyear{opacity:0;transform:scale(.45);height:0;overflow:hidden;margin:0;
+    font-size:clamp(24px,8.4vw,36px);font-weight:900;line-height:1.3;
+    color:#ff2b2b;letter-spacing:.08em;
+    text-shadow:0 0 18px rgba(255,60,60,.65),0 2px 0 rgba(0,0,0,.35);
+    transition:opacity .5s ease, transform .65s cubic-bezier(.17,.89,.31,1.35), height .4s ease, margin .4s ease}
+  .newyear.show{opacity:1;transform:scale(1);height:auto;margin-bottom:14px}
 </style>
 </head>
 <body>
+  <div id="splash">
+    <img src="cover.png" alt="2027 新春">
+    <button id="skipBtn" type="button">跳过</button>
+  </div>
+
   <main class="card">
     <div class="avatar"><img src="me.jpg" alt="头像" width="104" height="104" loading="eager"></div>
+    <div class="newyear" id="newyear">祝你们 2027 新年快乐</div>
     <h1>我是毛毛他爹</h1>
     <p class="sub">点下面的按钮，去看看我儿子的 GitHub。</p>
 
@@ -107,5 +131,36 @@
 
     <p class="foot"><a href="https://github.com/bailongyu75-dev" target="_blank" rel="noopener noreferrer">@bailongyu75-dev</a> · GitHub Pages</p>
   </main>
+
+<script>
+(function(){
+  var splash = document.getElementById('splash');
+  var skip = document.getElementById('skipBtn');
+  var ny = document.getElementById('newyear');
+  var done = false;
+  var left = 3;
+  skip.textContent = '跳过 ' + left;
+  var tick = setInterval(function(){
+    if (done) return;
+    left--;
+    if (left > 0) skip.textContent = '跳过 ' + left;
+    else skip.textContent = '跳过';
+  }, 1000);
+
+  function enter(){
+    if (done) return;
+    done = true;
+    clearInterval(tick);
+    ny.classList.add('show');
+    splash.classList.add('hide');
+    setTimeout(function(){
+      if (splash && splash.parentNode) splash.parentNode.removeChild(splash);
+    }, 750);
+  }
+  skip.addEventListener('click', enter);
+  if (location.search.indexOf('nosplash') !== -1) { enter(); return; }
+  setTimeout(enter, 3000);
+})();
+</script>
 </body>
 </html>
